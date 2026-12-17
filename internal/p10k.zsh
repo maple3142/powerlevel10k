@@ -6180,7 +6180,7 @@ typeset -gri __p9k_instant_prompt_version=47
 _p9k_dump_instant_prompt() {
   local user=${(%):-%n}
   local root_dir=${__p9k_dump_file:h}
-  local prompt_dir=${root_dir}/p10k-$user
+  local prompt_dir=${root_dir}/p10k-$user${_P10K_CACHE_SUFFIX}
   local root_file=$root_dir/p10k-instant-prompt-$user${_P10K_CACHE_SUFFIX}.zsh
   local prompt_file=$prompt_dir/prompt-${#_p9k__cwd}
   [[ -d $prompt_dir ]] || mkdir -p $prompt_dir || return
@@ -6525,7 +6525,7 @@ _p9k_dump_instant_prompt() {
     zmodload -F zsh/files b:zf_rm || return
     local user=${(%):-%n}
     local root_dir=${__p9k_instant_prompt_dump_file:h}
-    zf_rm -f -- $__p9k_instant_prompt_output $__p9k_instant_prompt_dump_file{,.zwc} $root_dir/p10k-instant-prompt-$user.zsh{,.zwc} $root_dir/p10k-$user/prompt-*(N) 2>/dev/null
+    zf_rm -f -- $__p9k_instant_prompt_output $__p9k_instant_prompt_dump_file{,.zwc} $root_dir/p10k-instant-prompt-$user${_P10K_CACHE_SUFFIX}.zsh{,.zwc} $root_dir/p10k-$user${_P10K_CACHE_SUFFIX}/prompt-*(N) 2>/dev/null
   }
   function _p9k_instant_prompt_precmd_first() {
     '$__p9k_intro'
@@ -6660,7 +6660,7 @@ function _p9k_dump_state() {
 function _p9k_delete_instant_prompt() {
   local user=${(%):-%n}
   local root_dir=${__p9k_dump_file:h}
-  zf_rm -f -- $root_dir/p10k-instant-prompt-$user.zsh{,.zwc} ${root_dir}/p10k-$user/prompt-*(N) 2>/dev/null
+  zf_rm -f -- $root_dir/p10k-instant-prompt-$user${_P10K_CACHE_SUFFIX}.zsh{,.zwc} ${root_dir}/p10k-$user${_P10K_CACHE_SUFFIX}/prompt-*(N) 2>/dev/null
 }
 
 function _p9k_restore_state() {
